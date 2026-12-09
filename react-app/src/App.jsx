@@ -30,8 +30,9 @@ const initialExpenses = [
 function App() {
   const [expenses, setExpenses] = useState(initialExpenses);
 
+  // Concept: event handler and state update with a new array
   // temporary demo, replaced by the form later
-  function handleAddSampleExpense() {
+  function handleAddSample() {
     const newExpense = {
       id: Date.now(),
       amount: 150,
@@ -42,6 +43,11 @@ function App() {
     setExpenses([...expenses, newExpense]);
   }
 
+  // Concept: event handler and state update with a new array (filter)
+  function handleDelete(id) {
+    setExpenses(expenses.filter((expense) => expense.id !== id));
+  }
+
   return (
     <>
       <Header />
@@ -50,16 +56,22 @@ function App() {
 
         {/* temporary demo, replaced by the form later */}
         <section id="add-expense">
+          {/* Concept: event handler passed to onClick */}
           <button
             className="btn-primary"
             type="button"
-            onClick={handleAddSampleExpense}
+            onClick={handleAddSample}
           >
             Add sample expense
           </button>
         </section>
 
-        <ExpenseTable expenses={expenses} categories={categories} />
+        {/* Concept: callback prop passing handleDelete down to ExpenseTable */}
+        <ExpenseTable
+          expenses={expenses}
+          categories={categories}
+          onDelete={handleDelete}
+        />
         <CategoryTotals expenses={expenses} categories={categories} />
         <BiggestExpenses expenses={expenses} />
       </main>

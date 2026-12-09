@@ -1,7 +1,7 @@
 import ExpenseRow from "./ExpenseRow";
 
-// Concept: map and key, and passing props
-function ExpenseTable({ expenses, categories }) {
+// Concept: map and key, passing props, and forwarding a callback prop
+function ExpenseTable({ expenses, categories, onDelete }) {
   return (
     <section>
       <h2 id="expenses">Expenses</h2>
@@ -13,14 +13,17 @@ function ExpenseTable({ expenses, categories }) {
               <th>Category</th>
               <th>Description</th>
               <th className="amount">Amount</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="expense-body">
             {expenses.map((expense) => (
+              /* Concept: callback prop forwarded to each ExpenseRow */
               <ExpenseRow
                 key={expense.id}
                 expense={expense}
                 categoryName={categories[expense.categoryId]}
+                onDelete={onDelete}
               />
             ))}
           </tbody>

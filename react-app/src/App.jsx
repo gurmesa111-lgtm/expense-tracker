@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import Dashboard from "./components/Dashboard";
+import ExpenseForm from "./components/ExpenseForm";
 import ExpenseTable from "./components/ExpenseTable";
 import CategoryTotals from "./components/CategoryTotals";
 import BiggestExpenses from "./components/BiggestExpenses";
@@ -30,16 +31,9 @@ const initialExpenses = [
 function App() {
   const [expenses, setExpenses] = useState(initialExpenses);
 
-  // Concept: event handler and state update with a new array
-  // temporary demo, replaced by the form later
-  function handleAddSample() {
-    const newExpense = {
-      id: Date.now(),
-      amount: 150,
-      categoryId: 1,
-      date: "2026-12-04",
-      description: "Sample coffee",
-    };
+  // Concept: event handler and state update with a new array (spread)
+  // Adds a new expense to the end of the expenses array in state
+  function handleAdd(newExpense) {
     setExpenses([...expenses, newExpense]);
   }
 
@@ -54,17 +48,8 @@ function App() {
       <main className="container">
         <Dashboard expenses={expenses} />
 
-        {/* temporary demo, replaced by the form later */}
-        <section id="add-expense">
-          {/* Concept: event handler passed to onClick */}
-          <button
-            className="btn-primary"
-            type="button"
-            onClick={handleAddSample}
-          >
-            Add sample expense
-          </button>
-        </section>
+        {/* Concept: callback prop passing handleAdd down to ExpenseForm */}
+        <ExpenseForm onAdd={handleAdd} categories={categories} />
 
         {/* Concept: callback prop passing handleDelete down to ExpenseTable */}
         <ExpenseTable

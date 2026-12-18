@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Dashboard from "./components/Dashboard";
 import ExpenseForm from "./components/ExpenseForm";
@@ -28,9 +28,18 @@ const initialExpenses = [
   { id: 5, amount: 700, categoryId: 5, date: "2026-05-09", description: "Clothing" },
 ];
 
-// Concept: state (useState) and passing data down through props
+// Concept: state (useState), side effects (useEffect), and passing data down through props
 function App() {
-  const [expenses, setExpenses] = useState(initialExpenses);
+  // Concept: useState with an initializer function — runs once on first render to load saved expenses from localStorage
+  const [expenses, setExpenses] = useState(() => {
+    const savedExpenses = localStorage.getItem("expenses");
+    return savedExpenses ? JSON.parse(savedExpenses) : initialExpenses;
+  });
+
+  // Concept: useEffect — saves expenses to localStorage whenever the expenses array changes
+  useEffect(() => {
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+  }, [expenses]);
 
   // Concept: useState for each filter input so App can compute visibleExpenses
   const [filterCategory, setFilterCategory] = useState("");

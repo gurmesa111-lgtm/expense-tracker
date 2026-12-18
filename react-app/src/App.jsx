@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import Dashboard from "./components/Dashboard";
 import ExpenseForm from "./components/ExpenseForm";
+import ExpenseFilters from "./components/ExpenseFilters";
 import ExpenseTable from "./components/ExpenseTable";
 import CategoryTotals from "./components/CategoryTotals";
 import BiggestExpenses from "./components/BiggestExpenses";
@@ -31,6 +32,11 @@ const initialExpenses = [
 function App() {
   const [expenses, setExpenses] = useState(initialExpenses);
 
+  // Concept: useState for each filter input so App can compute visibleExpenses
+  const [filterCategory, setFilterCategory] = useState("");
+  const [filterFrom, setFilterFrom] = useState("");
+  const [filterTo, setFilterTo] = useState("");
+
   // Concept: event handler and state update with a new array (spread)
   // Adds a new expense to the end of the expenses array in state
   function handleAdd(newExpense) {
@@ -42,6 +48,20 @@ function App() {
     setExpenses(expenses.filter((expense) => expense.id !== id));
   }
 
+  // Concept: derived value (NOT state) — filtered list recalculated on every render
+  const visibleExpenses = expenses.filter((expense) => {
+    if (filterCategory && expense.categoryId !== Number(filterCategory)) {
+      return false;
+    }
+    if (filterFrom && expense.date < filterFrom) {
+      return false;
+    }
+    if (filterTo && expense.date > filterTo) {
+      return false;
+    }
+    return true;
+  });
+
   return (
     <>
       <Header />
@@ -51,9 +71,20 @@ function App() {
         {/* Concept: callback prop passing handleAdd down to ExpenseForm */}
         <ExpenseForm onAdd={handleAdd} categories={categories} />
 
-        {/* Concept: callback prop passing handleDelete down to ExpenseTable */}
+        {/* Concept: props passing filter values and their state setters down */}
+        <ExpenseFilters
+          categories={categories}
+          filterCategory={filterCategory}
+          setFilterCategory={setFilterCategory}
+          filterFrom={filterFrom}
+          setFilterFrom={setFilterFrom}
+          filterTo={filterTo}
+          setFilterTo={setFilterTo}
+        />
+
+        {/* Concept: pass ONLY visibleExpenses to the table; summary components keep all expenses */}
         <ExpenseTable
-          expenses={expenses}
+          expenses={visibleExpenses}
           categories={categories}
           onDelete={handleDelete}
         />

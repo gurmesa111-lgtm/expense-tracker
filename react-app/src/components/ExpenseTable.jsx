@@ -1,6 +1,7 @@
 import ExpenseRow from "./ExpenseRow";
 
-// Concept: map and key, passing props, and forwarding a callback prop
+// What this component does: displays the table of visible expenses, or a message when none match.
+// Concepts shown: function component, props, conditional rendering, map with key, and forwarding callback prop.
 function ExpenseTable({ expenses, categories, onDelete }) {
   return (
     <section>
@@ -16,17 +17,26 @@ function ExpenseTable({ expenses, categories, onDelete }) {
               <th>Action</th>
             </tr>
           </thead>
-          <tbody id="expense-body">
-            {expenses.map((expense) => (
-              /* Concept: callback prop forwarded to each ExpenseRow */
-              <ExpenseRow
-                key={expense.id}
-                expense={expense}
-                categoryName={categories[expense.categoryId]}
-                onDelete={onDelete}
-              />
-            ))}
-          </tbody>
+          {/* Concept: conditional rendering — show a message if no expenses match, otherwise render rows */}
+          {expenses.length === 0 ? (
+            <tbody id="expense-body">
+              <tr>
+                <td colSpan={5}>No expenses found.</td>
+              </tr>
+            </tbody>
+          ) : (
+            <tbody id="expense-body">
+              {expenses.map((expense) => (
+                /* Concept: callback prop forwarded to each ExpenseRow */
+                <ExpenseRow
+                  key={expense.id}
+                  expense={expense}
+                  categoryName={categories[expense.categoryId]}
+                  onDelete={onDelete}
+                />
+              ))}
+            </tbody>
+          )}
         </table>
       </div>
     </section>
